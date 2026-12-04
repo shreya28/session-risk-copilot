@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 try:  # Streamlit Cloud secrets -> env vars
-    for k in ("ANTHROPIC_API_KEY", "SRC_MODEL"):
+    for k in ("GEMINI_API_KEY", "LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL", "ANTHROPIC_API_KEY"):
         if k in st.secrets:
             os.environ.setdefault(k, st.secrets[k])
 except Exception:
@@ -17,9 +17,9 @@ st.title("🛡️ Session Risk Copilot")
 st.caption("Continuous post-login session security: deterministic risk engine + LLM explainer + RAG playbooks + investigation agent.")
 
 if llm.llm_available():
-    st.success(f"Live LLM mode ({llm.MODEL})")
+    st.success(f"Live LLM mode: {llm.label()}")
 else:
-    st.info("Offline demo mode: set ANTHROPIC_API_KEY to enable the LLM explainer, agent and analyst chat.")
+    st.info("Offline demo mode: add GEMINI_API_KEY (free) to enable the LLM explainer, agent and analyst chat.")
 
 tab1, tab2, tab3 = st.tabs(["Attack simulator", "Analyst chat (RAG)", "How it works"])
 
